@@ -74,9 +74,14 @@
   </tr></table>
 
   <hr>
-  <p><b><u>ÉTAPE 1 :</u></b> Clique sur le créneau que tu veux 👇👇👇</p>
+  <p id="etape1"><b><u>ÉTAPE 1 :</u></b> Coche le ou les créneaux qui te vont 👇👇👇 (plus t'en coches, mieux c'est !!!)</p>
 
-  <form id="form">
+  <form id="form" method="POST">
+    <input type="hidden" name="_subject" value="🎄 Créneaux tour à bois choisis">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_next" id="next">
+    <input type="hidden" name="creneaux" id="champ-creneaux">
     <div id="creneaux"></div>
     <hr>
     <p><b><u>ÉTAPE 2 :</u></b> Vérifie et envoie !!!</p>
@@ -124,26 +129,48 @@
     grille.className = "mois";
     for (const it of items) {
       grille.insertAdjacentHTML("beforeend",
-        '<label><input type="radio" name="creneau" required value="' + it.texte + '"> <span>' + it.court + "</span></label>");
+        '<label><input type="checkbox" class="creneau" value="' + it.texte + '"> <span>' + it.court + "</span></label>");
     }
     zone.appendChild(grille);
   }
 
-  zone.addEventListener("change", (e) => {
-    document.getElementById("choix").textContent = "➜ Tu as choisi : " + e.target.value;
+  const coches = () => [...document.querySelectorAll('input.creneau:checked')].map(c => c.value);
+  zone.addEventListener("change", () => {
+    const liste = coches();
+    document.getElementById("choix").innerHTML = liste.length
+      ? "➜ Tu as choisi " + liste.length + " créneau(x) :<br>" + liste.join("<br>")
+      : "(aucun créneau sélectionné)";
   });
 
-  document.getElementById("form").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const creneau = new FormData(e.target).get("creneau");
-    fetch("https://formsubmit.co/ajax/" + EMAIL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify({ _subject: "🎄 Créneau tour à bois choisi", creneau })
-    }).finally(() => {
-      e.target.style.display = "none";
-      document.getElementById("merci").style.display = "block";
-    });
+  // Envoi classique vers FormSubmit, qui renvoie ensuite sur cette page avec ?merci
+  const form = document.getElementById("form");
+  form.action = "https://formsubmit.co/" + EMAIL;
+  document.getElementById("next").value = location.href.split(/[?#]/)[0] + "?merci=1";
+
+  if (new URLSearchParams(location.search).has("merci")) {
+    form.style.display = "none";
+    document.getElementById("etape1").style.display = "none";
+    document.getElementById("merci").style.display = "block";
+  }
+
+  form.addEventListener("submit", (e) => {
+    const creneaux = coches();
+    if (!creneaux.length) {
+      e.preventDefault();
+      document.getElementById("choix").textContent = "⚠️ Coche au moins un créneau !!!";
+      return;
+    }
+    document.getElementById("champ-creneaux").value = creneaux.join(" | ");
+    const bouton = form.querySelector("button");
+    bouton.disabled = true;
+    bouton.textContent = "ENVOI EN COURS...";
+  });
+
+  // Si on revient sur la page avec le bouton "Précédent", on réactive le bouton
+  window.addEventListener("pageshow", () => {
+    const bouton = form.querySelector("button");
+    bouton.disabled = false;
+    bouton.textContent = ">> ENVOYER <<";
   });
 </script>
 </body>
