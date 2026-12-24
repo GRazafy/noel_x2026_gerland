@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>*~*~* JOYEUX NOEL !!! *~*~*</title>
+<style>
+  body {
+    font-family: "Comic Sans MS", "Comic Sans", cursive;
+    color: #000080;
+    background-color: #00ff00;
+    background-image:
+      radial-gradient(#ff0000 15%, transparent 16%),
+      radial-gradient(#ffff00 15%, transparent 16%);
+    background-size: 40px 40px;
+    background-position: 0 0, 20px 20px;
+    margin: 0; padding: 10px;
+  }
+  .boite {
+    background: #c0c0c0;
+    border: 4px outset #ffffff;
+    max-width: 760px; margin: 0 auto; padding: 10px;
+  }
+  h1 {
+    font-family: "Times New Roman", serif;
+    font-size: 42px; text-align: center; margin: 6px 0;
+    color: #ff0000; text-shadow: 3px 3px #ffff00, 5px 5px #0000ff;
+  }
+  marquee { background: #000; color: #00ff00; font-family: "Courier New", monospace; font-size: 18px; padding: 4px; }
+  .blink { animation: blink 0.8s steps(1) infinite; }
+  @keyframes blink { 50% { visibility: hidden; } }
+  .arc {
+    font-weight: bold; font-size: 22px; text-align: center;
+    background: linear-gradient(90deg, red, orange, yellow, lime, cyan, blue, magenta);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  table.cadeau { width: 100%; border: 3px ridge #808080; background: #ffffcc; margin: 8px 0; }
+  table.cadeau td { border: 1px solid #808080; padding: 6px; vertical-align: top; }
+  h2 {
+    font-family: Impact, "Arial Black", sans-serif;
+    background: #000080; color: #ffff00; margin: 14px 0 4px; padding: 3px 8px; font-size: 22px;
+  }
+  .mois { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 3px; }
+  .mois label {
+    display: block; background: #fff; border: 2px inset #c0c0c0;
+    padding: 3px 5px; cursor: pointer; font-size: 15px;
+  }
+  .mois label:hover { background: #ff00ff; color: #fff; }
+  .mois input:checked + span { background: #ffff00; color: #ff0000; font-weight: bold; }
+  button {
+    font-family: "Comic Sans MS", cursive; font-size: 26px; font-weight: bold;
+    background: #c0c0c0; border: 4px outset #fff; padding: 8px 30px; cursor: pointer; color: #ff0000;
+  }
+  button:active { border-style: inset; }
+  #choix { font-size: 18px; color: #ff0000; font-weight: bold; min-height: 24px; }
+  .pied { text-align: center; font-size: 12px; margin-top: 14px; }
+  .compteur { font-family: "Courier New", monospace; background: #000; color: #ff0000; padding: 2px 6px; letter-spacing: 3px; }
+  hr { border: 0; height: 6px; background: repeating-linear-gradient(90deg, red 0 12px, white 12px 24px, green 24px 36px); }
+  #merci { display: none; text-align: center; font-size: 28px; }
+</style>
+</head>
+<body>
+<div class="boite">
+  <marquee scrollamount="8">🎅 HO HO HO !!! BIENVENUE SUR MA PAGE PERSO DE NOËL 🎄🎄🎄 TU AS UN CADEAU !!! 🎁🎁🎁</marquee>
+  <h1>★ JOYEUX NOËL ★</h1>
+  <p class="arc">~~ Ton cadeau : une initiation au TOUR À BOIS en duo avec Thomas !!! ~~</p>
+
+  <table class="cadeau"><tr>
+    <td>🪵 <b>Quoi :</b> 3h pour tourner ton propre objet en bois<br>
+        👥 <b>Pour :</b> 2 personnes (toi + qui tu veux !)<br>
+        📍 <b>Où :</b> l'atelier de Thomas, Le Mée-sur-Seine (77)</td>
+    <td width="40%" align="center"><span class="blink" style="font-size:20px;color:#ff0000"><b>!!! NOUVEAU !!!</b></span><br>
+        <span style="font-size:13px">Matin = 10h → 13h<br>Aprèm = 14h → 17h</span></td>
+  </tr></table>
+
+  <hr>
+  <p><b><u>ÉTAPE 1 :</u></b> Clique sur le créneau que tu veux 👇👇👇</p>
+
+  <form id="form">
+    <div id="creneaux"></div>
+    <hr>
+    <p><b><u>ÉTAPE 2 :</u></b> Vérifie et envoie !!!</p>
+    <p id="choix">(aucun créneau sélectionné)</p>
+    <p align="center"><button type="submit">&gt;&gt; ENVOYER &lt;&lt;</button></p>
+  </form>
+
+  <div id="merci">
+    <p class="blink">🎉🎉 MERCI !!! 🎉🎉</p>
+    <p style="font-size:18px">C'est noté, je m'occupe de la réservation 😉</p>
+  </div>
+
+  <div class="pied">
+    Tu es le visiteur n° <span class="compteur">000042</span><br>
+    🚧 Site en construction 🚧 · Meilleur affichage avec Netscape Navigator 4.0 en 800×600<br>
+    (créneaux relevés le 24/12/2026)
+  </div>
+</div>
+
+<script>
+  // ⇩ Mets ici ton adresse email : le créneau choisi t'arrivera par mail
+  const EMAIL = "gabrielnyjihy@laposte.net";
+
+  // Créneaux disponibles (mois/jour + m = matin 10h-13h, a = aprèm 14h-17h), relevés sur Wecandoo le 24/12/2026
+  const DISPOS = "12/30m 1/4m 1/4a 1/6m 1/6a 1/10m 1/11a 1/13m 1/16m 1/17m 1/18m 1/20m 1/20a 1/23m 1/25m 1/25a 1/27m 1/27a 1/30m 2/1m 2/1a 2/6m 2/6a 2/7m 2/8m 2/8a 2/10m 2/10a 2/13m 2/13a 2/15m 2/15a 2/17m 2/17a 2/20m 2/20a 2/21m 2/22m 2/22a 2/24m 2/24a 2/27m 2/27a 2/28m 3/1m 3/1a 3/3m 3/3a 3/6m 3/6a 3/7m 3/8m 3/8a 3/10m 3/10a 3/13m 3/13a 3/14m 3/15m 3/15a 3/17m 3/17a 3/20m 3/20a 3/21m 3/22m 3/22a 3/24m 3/24a 3/27m 3/27a 3/29m 3/29a 3/31m 3/31a 4/3m 4/3a 4/4m 4/5m 4/5a 4/7m 4/7a 4/10m 4/10a 4/11m 4/12m 4/12a 4/14m 4/14a 4/17m 4/17a 4/18m 4/19m 4/19a 4/21m 4/21a 4/24m 4/24a 4/25m 4/26m 4/26a 4/28m 4/28a";
+
+  const NOMS_MOIS = ["", "Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"];
+  const JOURS = ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"];
+
+  const parMois = {};
+  for (const s of DISPOS.split(" ")) {
+    const [, m, j, p] = s.match(/^(\d+)\/(\d+)([ma])$/);
+    const annee = m === "12" ? 2026 : 2027;
+    const d = new Date(annee, m - 1, j);
+    const cle = annee + "-" + m.padStart(2, "0");
+    const texte = JOURS[d.getDay()] + " " + j + " " + NOMS_MOIS[m] + " " + annee + " · " + (p === "m" ? "10h-13h" : "14h-17h");
+    (parMois[cle] ||= { titre: NOMS_MOIS[m] + " " + annee, items: [] }).items.push({ texte, court: (p === "m" ? "☀️ " : "🌙 ") + JOURS[d.getDay()].slice(0, 3) + " " + j + " · " + (p === "m" ? "matin" : "aprèm") });
+  }
+
+  const zone = document.getElementById("creneaux");
+  for (const cle of Object.keys(parMois).sort()) {
+    const { titre, items } = parMois[cle];
+    zone.insertAdjacentHTML("beforeend", "<h2>»» " + titre + " ««</h2>");
+    const grille = document.createElement("div");
+    grille.className = "mois";
+    for (const it of items) {
+      grille.insertAdjacentHTML("beforeend",
+        '<label><input type="radio" name="creneau" required value="' + it.texte + '"> <span>' + it.court + "</span></label>");
+    }
+    zone.appendChild(grille);
+  }
+
+  zone.addEventListener("change", (e) => {
+    document.getElementById("choix").textContent = "➜ Tu as choisi : " + e.target.value;
+  });
+
+  document.getElementById("form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const creneau = new FormData(e.target).get("creneau");
+    fetch("https://formsubmit.co/ajax/" + EMAIL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({ _subject: "🎄 Créneau tour à bois choisi", creneau })
+    }).finally(() => {
+      e.target.style.display = "none";
+      document.getElementById("merci").style.display = "block";
+    });
+  });
+</script>
+</body>
+</html>
