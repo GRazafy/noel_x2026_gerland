@@ -63,11 +63,11 @@
 <div class="boite">
   <marquee scrollamount="8">🎅 HO HO HO !!! BIENVENUE SUR MA PAGE PERSO DE NOËL 🎄🎄🎄 TU AS UN CADEAU !!! 🎁🎁🎁</marquee>
   <h1>★ JOYEUX NOËL ★</h1>
-  <p class="arc">~~ Ton cadeau : une initiation au TOUR À BOIS en duo avec Thomas !!! ~~</p>
+  <p class="arc">~~ Ton cadeau : une initiation au TOUR À BOIS en duo avec MOAAAA !!! ~~</p>
 
   <table class="cadeau"><tr>
     <td>🪵 <b>Quoi :</b> 3h pour tourner ton propre objet en bois<br>
-        👥 <b>Pour :</b> 2 personnes (toi + qui tu veux !)<br>
+        👥 <b>Pour :</b> 2 personnes (toi + MOAAAA)<br>
         📍 <b>Où :</b> l'atelier de Thomas, Le Mée-sur-Seine (77)</td>
     <td width="40%" align="center"><span class="blink" style="font-size:20px;color:#ff0000"><b>!!! NOUVEAU !!!</b></span><br>
         <span style="font-size:13px">Matin = 10h → 13h<br>Aprèm = 14h → 17h</span></td>
@@ -76,11 +76,12 @@
   <hr>
   <p id="etape1"><b><u>ÉTAPE 1 :</u></b> Coche le ou les créneaux qui te vont 👇👇👇 (plus t'en coches, mieux c'est !!!)</p>
 
-  <form id="form" method="POST">
+  <!-- Le formulaire part dans cette iframe cachée : la page n'attend pas la réponse (lente) de FormSubmit -->
+  <iframe name="envoi" style="display:none"></iframe>
+  <form id="form" method="POST" target="envoi">
     <input type="hidden" name="_subject" value="🎄 Créneaux tour à bois choisis">
     <input type="hidden" name="_captcha" value="false">
     <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_next" id="next">
     <input type="hidden" name="creneaux" id="champ-creneaux">
     <div id="creneaux"></div>
     <hr>
@@ -102,7 +103,7 @@
 </div>
 
 <script>
-  // ⇩ Mets ici ton adresse email : le créneau choisi t'arrivera par mail
+  // ⇩ Ton adresse email : les créneaux choisis t'arriveront par mail (via FormSubmit)
   const EMAIL = "gabrielnyjihy@laposte.net";
 
   // Créneaux disponibles (mois/jour + m = matin 10h-13h, a = aprèm 14h-17h), relevés sur Wecandoo le 24/12/2026
@@ -142,16 +143,9 @@
       : "(aucun créneau sélectionné)";
   });
 
-  // Envoi classique vers FormSubmit, qui renvoie ensuite sur cette page avec ?merci
+  // Envoi vers FormSubmit dans l'iframe cachée, puis on affiche "Merci" sans attendre sa réponse
   const form = document.getElementById("form");
   form.action = "https://formsubmit.co/" + EMAIL;
-  document.getElementById("next").value = location.href.split(/[?#]/)[0] + "?merci=1";
-
-  if (new URLSearchParams(location.search).has("merci")) {
-    form.style.display = "none";
-    document.getElementById("etape1").style.display = "none";
-    document.getElementById("merci").style.display = "block";
-  }
 
   form.addEventListener("submit", (e) => {
     const creneaux = coches();
@@ -164,13 +158,11 @@
     const bouton = form.querySelector("button");
     bouton.disabled = true;
     bouton.textContent = "ENVOI EN COURS...";
-  });
-
-  // Si on revient sur la page avec le bouton "Précédent", on réactive le bouton
-  window.addEventListener("pageshow", () => {
-    const bouton = form.querySelector("button");
-    bouton.disabled = false;
-    bouton.textContent = ">> ENVOYER <<";
+    setTimeout(() => {
+      form.style.display = "none";
+      document.getElementById("etape1").style.display = "none";
+      document.getElementById("merci").style.display = "block";
+    }, 2500);
   });
 </script>
 </body>
